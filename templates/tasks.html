@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Task Manager - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content">
+    <div class="dashboard-overview">
+        <div class="overview-header">
+            <h2>To-Do <span>Task Manager</span></h2>
+            <p>Add and manage your workout sessions, logging, and other fitness tasks.</p>
+        </div>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="/* ... flash message styles ... */">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="dashboard-grid">
+        
+        <div class="wide-section task-input-card">
+            <h3>Add New Task</h3>
+            <form method="POST" action="{{ url_for('tasks') }}">
+                <input type="hidden" name="action" value="add">
+                
+                <div class="form-group">
+                    <label for="task">Task Description</label>
+                    <input type="text" id="task" name="task" required placeholder="e.g., 30 min run, Log meal plan">
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Due Date</label>
+                    <input type="date" id="date" name="date" value="{{ today }}" required>
+                </div>
+                
+                <button type="submit" class="btn">Add Task</button>
+            </form>
+        </div>
+
+        <div class="wide-section task-list-card">
+            <h3>All Tasks</h3>
+            {% if tasks %}
+                <ul class="task-list">
+                    {% for task in tasks %}
+                    <li class="task-item {% if task.is_done %}task-done{% endif %}">
+                        <div class="task-details">
+                            <span class="task-date">{{ task.date.strftime('%b %d, %Y') if task.date else 'No Date' }}</span>
+                            <span class="task-title">{{ task.task }}</span>
+                        </div>
+                        
+                        <div class="task-actions">
+                            <form method="POST" action="{{ url_for('tasks') }}" style="display: inline;">
+                                <input type="hidden" name="action" value="toggle">
+                                <input type="hidden" name="task_id" value="{{ task.id }}">
+                                <input type="hidden" name="is_done" value="{{ 'True' if task.is_done else 'False' }}"> 
+                                <button type="submit" class="btn-toggle {% if task.is_done %}btn-green{% else %}btn-accent{% endif %}">
+                                    {% if task.is_done %}Done{% else %}Pending{% endif %}
+                                </button>
+                            </form>
+                            
+                            <form method="POST" action="{{ url_for('tasks') }}" style="display: inline;">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="task_id" value="{{ task.id }}">
+                                <button type="submit" class="btn-delete" onclick="return confirm('Are you sure you want to delete this task?');">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                            </form>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="placeholder-text">No tasks added yet. Get planning!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

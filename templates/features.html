@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Features - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-content" style="padding: 10vw 4vw; min-height: 80vh;">
+    <div class="features-header" style="text-align: center; margin-bottom: 5rem;">
+        <h1 style="font-size: 5vw;">Powerful <span>Features</span> to Simplify Your Health</h1>
+        <p style="font-size: 1.5vw; color: var(--text-muted);">Everything you need to plan, track, and crush your goals.</p>
+    </div>
+
+    <div class="features-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        <div class="feature-card" style="padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-color);">
+            <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Macro Tracking</h3>
+            <p style="color: var(--text-muted);">Effortlessly log meals and see real-time calorie, protein, fat, and carb breakdowns.</p>
+        </div>
+        <div class="feature-card" style="padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-color);">
+            <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Custom Workouts</h3>
+            <p style="color: var(--text-muted);">Build personalized routines or choose from our extensive exercise library.</p>
+        </div>
+        <div class="feature-card" style="padding: 2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-color);">
+            <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Visual Progress</h3>
+            <p style="color: var(--text-muted);">Track weight, body measurements, and performance with insightful charts.</p>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 5rem;">
+        <a href="{{ url_for('register') }}" class="btn" style="padding: 15px 30px; font-size: 1.2rem; background-color: var(--accent-color); color: white; border-radius: 50px; text-decoration: none;">Start Your Free Trial Now</a>
+    </div>
+
+</div>
+{% endblock %}

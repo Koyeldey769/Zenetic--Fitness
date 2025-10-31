@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-content" style="padding: 10vw 4vw; min-height: 80vh;">
+    <div class="pricing-header" style="text-align: center; margin-bottom: 5rem;">
+        <h1 style="font-size: 5vw;">Simple, Transparent <span>Pricing</span></h1>
+        <p style="font-size: 1.5vw; color: var(--text-muted);">Choose the plan that fits your ambition.</p>
+    </div>
+
+    <div class="pricing-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto;">
+        
+        <div class="price-card" style="padding: 2.5rem; border: 1px solid var(--border-color); border-radius: 16px; background: var(--bg-color); text-align: center;">
+            <h2 style="font-size: 2.5rem; color: var(--accent-color);">Free</h2>
+            <p style="font-size: 1.2rem; margin: 10px 0;">$0 / month</p>
+            <ul style="list-style: none; padding: 0; text-align: left; margin: 2rem 0;">
+                <li style="margin-bottom: 10px;">✅ Basic Goal Setting</li>
+                <li style="margin-bottom: 10px;">✅ Limited Meal Logging</li>
+                <li style="margin-bottom: 10px;">❌ Advanced Reports</li>
+                <li style="margin-bottom: 10px;">❌ Priority Support</li>
+            </ul>
+            <a href="{{ url_for('register') }}" class="btn" style="display: block; padding: 10px; background-color: var(--text-muted); color: white; border-radius: 50px; text-decoration: none;">Sign Up Free</a>
+        </div>
+        
+        <div class="price-card recommended" style="padding: 2.5rem; border: 3px solid var(--accent-color); border-radius: 16px; background: var(--bg-color); text-align: center; box-shadow: 0 5px 20px rgba(133, 70, 39, 0.2);">
+            <div style="background-color: var(--accent-color); color: white; padding: 5px; border-radius: 50px; margin: -40px auto 20px; width: 60%;">Most Popular</div>
+            <h2 style="font-size: 2.5rem; color: var(--accent-color);">Pro</h2>
+            <p style="font-size: 1.2rem; margin: 10px 0;">199/ month</p>
+
+            <ul style="list-style: none; padding: 0; text-align: left; margin: 2rem 0;">
+                <li style="margin-bottom: 10px;">✅ Everything in Free</li>
+                <li style="margin-bottom: 10px;">✅ **Unlimited Meal & Workout Logging**</li>
+                <li style="margin-bottom: 10px;">✅ Advanced Reports & Trends</li>
+                <li style="margin-bottom: 10px;">✅ Priority Support</li>
+            </ul>
+            <a href="{{ url_for('register') }}" class="btn" style="display: block; padding: 15px; background-color: var(--accent-color); color: white; border-radius: 50px; text-decoration: none; font-weight: bold;">Start 7-Day Free Trial</a>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

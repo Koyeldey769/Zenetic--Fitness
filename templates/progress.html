@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content">
+    <div class="dashboard-overview">
+        <div class="overview-header">
+            <h2>Your <span>Progress</span></h2>
+            <p>Visual charts and metrics to celebrate your achievements.</p>
+        </div>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="padding: 10px; margin-bottom: 20px; border-radius: 5px; background-color: {% if category == 'success' %}#28a74533{% else %}#ffc10733{% endif %}; color: var(--text-color);">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="wide-section" style="margin-bottom: 30px;">
+        <div class="section-header">
+            <h3>Log New Weight</h3>
+        </div>
+        <form method="POST" action="{{ url_for('progress') }}" style="display: flex; gap: 15px; align-items: center;">
+            <input type="date" name="log_date" value="{{ today }}" required style="padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; background-color: var(--bg-color); color: var(--text-color);">
+            <input type="number" step="0.1" name="weight" placeholder="Weight (e.g. 75.5)" required style="padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; background-color: var(--bg-color); color: var(--text-color); width: 150px;">
+            <button type="submit" class="btn" style="background-color: var(--accent-color); color: white; padding: 10px 20px; border: none; border-radius: 5px;">Save Weight</button>
+        </form>
+    </div>
+
+    <div class="wide-section chart-section">
+        <div class="section-header">
+            <h3>Weight Trend Over Time</h3>
+        </div>
+        
+        {% if progress_entries %}
+        <div style="height: 400px; background-color: var(--footer-bg); padding: 20px; border-radius: 10px;">
+            <canvas id="weightChart"></canvas>
+        </div>
+        {% else %}
+        <p class="placeholder-text" style="padding: 50px; border: 2px dashed var(--border-color); border-radius: 10px; text-align: center;">
+            Log some weight entries above to see your beautiful progress chart here!
+        </p>
+        {% endif %}
+    </div>
+
+</div>
+
+<div class="wide-section" style="margin-top: 30px;">
+    <h3>Recent Workout History</h3>
+    {% if recent_workouts %}
+        <ul style="list-style: none; padding: 0;">
+            {% for workout in recent_workouts %}
+            <li style="padding: 8px 0; border-bottom: 1px dotted var(--border-color);">
+                <span style="font-weight: bold; color: var(--accent-color);">{{ workout.completion_date.strftime('%b %d, %Y') }}:</span> 
+                {{ workout.title }} ({{ workout.category }})
+            </li>
+            {% endfor %}
+        </ul>
+         <p style="margin-top: 15px;"><a href="{{ url_for('workouts') }}">View Full Workout Library →</a></p>
+    {% else %}
+        <p class="placeholder-text">No workouts logged yet. Go complete a session!</p>
+    {% endif %}
+</div>
+<div class="wide-section" style="margin-top: 30px;">
+    <h3>🎯 Weekly Task Completion</h3>
+    <div class="progress-bar-container">
+        <div class="progress-bar" style="width: {{ task_completion_rate }}%; background-color: var(--success-color);">
+            {{ task_completion_rate }}%
+        </div>
+    </div>
+    <p class="text-muted" style="text-align: center; margin-top: 10px;">Percentage of tasks completed in the last 7 days.</p>
+     <p class="progress-link" style="text-align: center; margin-top: 15px;"><a href="{{ url_for('tasks') }}">Manage Tasks →</a></p>
+</div>
+
+{% if progress_entries %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Parse the JSON data passed from Flask
+        const chartData = JSON.parse('{{ chart_data_json | safe }}');
+        
+        const ctx = document.getElementById('weightChart').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chartData.dates,
+                datasets: [{
+                    label: 'Weight',
+                    data: chartData.weights,
+                    borderColor: 'rgba(133, 70, 39, 1)', // Accent color
+                    backgroundColor: 'rgba(133, 70, 39, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5,
+                    pointBackgroundColor: 'white'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Weight (kg/lbs)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Date'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` Weight: ${context.parsed.y} kg/lbs`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

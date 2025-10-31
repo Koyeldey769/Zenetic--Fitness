@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Set Goals - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content">
+    <div class="dashboard-overview">
+        <div class="overview-header">
+            <h2>🎯 Set Your <span>Goals</span></h2>
+            <p>Define what you want to achieve and track your journey.</p>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="/* ... flash message styles ... */">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="dashboard-grid"> 
+        <div class="wide-section goal-form-card">
+            <h3>Add a New Goal</h3>
+            <form method="POST" action="{{ url_for('goals') }}">
+                <div class="form-group">
+                    <label for="goal_type">Goal Type:</label>
+                    <select id="goal_type" name="goal_type" required>
+                        <option value="" disabled selected>Select Goal Type...</option>
+                        <option value="weight">Target Weight</option>
+                        <option value="workout_frequency">Workout Frequency</option>
+                        <option value="calories">Daily Calorie Intake</option>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="target_value">Target Value:</label>
+                    <input type="number" step="any" id="target_value" name="target_value" required placeholder="e.g., 70 or 3 or 2000">
+                </div>
+                 <div class="form-group">
+                    <label for="target_unit">Unit:</label>
+                    <input type="text" id="target_unit" name="target_unit" required placeholder="e.g., kg, lbs, workouts_per_week, calories_per_day">
+                 </div>
+                <div class="form-group">
+                    <label for="target_date">Target Date:</label>
+                    <input type="date" id="target_date" name="target_date" required>
+                </div>
+                <button type="submit" class="btn">Add Goal</button>
+            </form>
+        </div>
+
+        <div class="wide-section active-goals-card">
+            <h3>Active Goals</h3>
+            {% if active_goals %}
+                <ul class="goal-list">
+                    {% for goal in active_goals %}
+                    <li class="goal-item">
+                        <span class="goal-icon">🎯</span>
+                        <div class="goal-details">
+                            <strong>{{ goal.goal_type | replace('_', ' ') | title }}:</strong> 
+                            Reach {{ goal.target_value }} {{ goal.target_unit }}
+                        </div>
+                        <div class="goal-date">
+                           By: {{ goal.target_date.strftime('%b %d, %Y') if goal.target_date else 'N/A' }}
+                        </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="placeholder-text">You haven't set any active goals yet. Add one above!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

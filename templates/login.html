@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to Zenetic - Fitness & Meal Planner.">
+  <meta name="keywords" content="Fitness, Meal Planner, Zenetic, Login, Tracker, Health">
+  <meta name="author" content="Zenetic">
+  <title>Login - Zenetic</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Color Palette */
+    :root {
+      /* Base Colors */
+      --color-1-light: #F2E1D1; /* Lightest (Sky) */
+      --color-2-light: #D4C7B4; /* Mid-Light (Hill 1) */
+      --color-3-light: #7C7048; /* Mid-Dark (Hill 2) */
+      --color-4-light: #854627; /* Darkest (Accent/Hill 3) */
+      --color-5-light: #21221A; /* Text */
+
+      /* Dark Mode Colors */
+      --color-1-dark: #21221A; /* Darkest (Sky) */
+      --color-2-dark: #2a2b22; /* ... */
+      --color-3-dark: #854627;
+      --color-4-dark: #9e5a3c;
+      --color-5-dark: #F2E1D1; /* Text */
+
+      /* Theme Variables */
+      --bg: var(--color-1-light);
+      --layer-1: var(--color-2-light);
+      --layer-2: var(--color-3-light);
+      --layer-3: var(--color-4-light);
+      --text: var(--color-5-light);
+      --accent: var(--color-4-light);
+      --card-bg: rgba(254, 252, 249, 0.6);
+      --card-shadow: rgba(124, 112, 72, 0.25);
+      --input-bg: rgba(242, 225, 209, 0.7);
+      --input-border: var(--color-3-light);
+      --divider: rgba(124, 112, 72, 0.3);
+    }
+
+    body.dark {
+      --bg: var(--color-1-dark);
+      --layer-1: var(--color-2-dark);
+      --layer-2: var(--color-3-dark);
+      --layer-3: var(--color-4-dark);
+      --text:#F2E1D1;
+      --accent: var(--color-4-dark);
+      --card-bg: rgba(42, 43, 34, 0.6);
+      --card-shadow: rgba(0, 0, 0, 0.3);
+      --input-bg: rgba(33, 34, 26, 0.7);
+      --input-border: var(--color-3-dark);
+      --divider: rgba(242, 225, 209, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; }
+
+    body {
+      /* DESKTOP: Centered, no scroll */
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      
+      background: var(--bg);
+      transition: background 0.5s ease;
+      position: relative;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* --- Static Layered Background --- */
+    .bg-layer {
+      position: absolute;
+      bottom: 0; left: -50%; width: 200%;
+      height: 40%;
+      background: var(--layer-1);
+      border-top-left-radius: 50% 100%;
+      border-top-right-radius: 50% 100%;
+      transition: background 0.5s ease;
+      z-index: -2;
+      filter: blur(5px);
+    }
+    .bg-layer.layer-2 {
+      height: 45%; background: var(--layer-2);
+      bottom: -5%; z-index: -1;
+      filter: blur(8px); opacity: 0.8;
+    }
+    .bg-layer.layer-3 {
+      height: 50%; background: var(--layer-3);
+      bottom: -10%; z-index: 0;
+      filter: blur(10px); opacity: 0.7;
+    }
+
+    /* --- Glassmorphic Split-Screen Container --- */
+    .login-container {
+      width: 90vw;
+      max-width: 1000px;
+      min-height: 70vh;
+      max-height: 650px;
+      display: flex;
+      
+      background: var(--card-bg);
+      backdrop-filter: blur(15px) saturate(120%);
+      -webkit-backdrop-filter: blur(15px) saturate(120%);
+      
+      border-radius: 30px;
+      box-shadow: 0 20px 50px var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      
+      transition: all 0.5s ease;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* --- Panels --- */
+    .login-panel {
+      flex: 1; padding: 3rem 3.5rem;
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .form-panel { align-items: center; }
+    .info-panel {
+      border-left: 1px solid var(--divider);
+      transition: border-color 0.5s ease;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Brand Title */
+    .form-panel h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .login-form { width: 100%; }
+
+    /* Input Fields */
+    .input-group {
+      position: relative; width: 100%;
+      margin-bottom: 1rem;
+    }
+    .input-group span {
+      position: absolute; left: 15px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: var(--input-border);
+      transition: color 0.3s;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 1rem 1.2rem 1rem 3.5rem;
+      border: 1px solid var(--input-border);
+      border-radius: 12px;
+      background: var(--input-bg);
+      outline: none;
+      transition: all 0.3s;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+    }
+    .input-group input::placeholder {
+      color: var(--input-border);
+      font-weight: 500;
+    }
+    .input-group input:focus {
+      box-shadow: 0 0 0 3px var(--accent);
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    body.dark .input-group input:focus {
+      background: rgba(33, 34, 26, 0.9);
+    }
+    .input-group input:focus + span { color: var(--accent); }
+
+    /* --- Login Button --- */
+    .login-btn {
+      width: 100%; height: 50px;
+      padding: 1rem; border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--color-1-light);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px var(--card-shadow);
+      margin-top: 0.5rem;
+      position: relative;
+    }
+    body.dark .login-btn { color: var(--color-1-dark); }
+    .login-btn:hover {
+      box-shadow: 0 8px 25px var(--accent);
+      transform: translateY(-3px);
+    }
+    .login-btn .btn-text {
+      transition: opacity 0.2s ease;
+    }
+    
+    /* Button Loading Spinner */
+    .login-btn .spinner {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px; height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .login-btn.loading .btn-text { opacity: 0; }
+    .login-btn.loading .spinner { opacity: 1; }
+    .login-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+    @keyframes spin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Footer Link */
+    .footer-link {
+      margin-top: 1.5rem; font-size: 0.95rem;
+      color: var(--text); text-align: center;
+    }
+    .footer-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .footer-link a:hover { text-decoration: underline; }
+
+    /* Welcome Section Content */
+    .info-panel h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 2.2rem;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .info-panel p {
+      font-size: 1.1rem; color: var(--text);
+      line-height: 1.6; margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .info-panel ul { 
+      list-style: none; 
+      display: inline-block;
+      text-align: left;
+    }
+    .info-panel ul li {
+      display: flex; align-items: center;
+      font-size: 1rem; font-weight: 500;
+      color: var(--text); margin-bottom: 1rem;
+    }
+    .info-panel ul li::before {
+      content: '⚡'; margin-right: 0.75rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    /* Toggle Dark/Light Mode */
+    .toggle-mode {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      padding: 0.6rem 1rem; border: none;
+      border-radius: 12px;
+      background: var(--color-3-light);
+      color: var(--color-1-light);
+      font-weight: bold; cursor: pointer;
+      box-shadow: 0 0 15px var(--card-shadow);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    body.dark .toggle-mode {
+      background: var(--color-5-dark);
+      color: var(--color-1-dark);
+    }
+
+    /* Page Footer */
+    footer {
+      position: absolute; bottom: 1rem;
+      width: 100%; text-align: center;
+      color: var(--text);
+      font-size: 0.9rem; font-weight: 500;
+      opacity: 0.7; z-index: 3;
+    }
+    
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        /* Allow scrolling */
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        
+        /* Align card to top */
+        align-items: flex-start;
+      }
+      
+      .login-container {
+        flex-direction: column;
+        width: 90vw; max-width: 500px;
+        min-height: 0; max-height: none;
+        height: auto;
+        
+        /* Add margin */
+        margin: 3rem 0;
+      }
+      .login-panel { padding: 2.5rem 2rem; }
+      .info-panel {
+        border-left: none;
+        border-top: 1px solid var(--divider);
+      }
+    }
+    
+    /* Added for very short screens */
+    @media (max-height: 600px) and (min-width: 901px) {
+      .login-container {
+        min-height: 90vh;
+      }
+      .login-panel {
+        padding: 2rem;
+      }
+    }
+
+  </style>
+</head>
+<body class="dark">
+  
+  <div class="bg-layer layer-1"></div>
+  <div class="bg-layer layer-2"></div>
+  <div class="bg-layer layer-3"></div>
+
+  <button class="toggle-mode">☀️</button>
+
+  <div class="login-container">
+    
+    <div class="login-panel form-panel">
+      <h2>⚡ Zenetic</h2>
+      <form class="login-form" action="/login" method="POST">
+        <div class="input-group">
+          <span>📧</span>
+          <input type="email" name="email" placeholder="Email" required>
+        </div>
+        
+        <div class="input-group">
+          <span>🔒</span>
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="login-btn">
+          <span class="btn-text">Login 🚀</span>
+          <div class="spinner"></div>
+        </button>
+        
+        <p class="footer-link">Don't have an account? <a href="/register">Register ✨</a></p>
+      </form>
+    </div>
+
+    <div class="login-panel info-panel">
+      <h3>Welcome to Zenetic</h3>
+      <p>Your personalized fitness and meal planning journey starts here.</p>
+      <ul>
+        <li>Personalized Meal Plans</li>
+        <li>Custom Workout Tracking</li>
+        <li>Progress Visualizations</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Zenetic. All rights reserved.
+  </footer>
+
+  <script>
+    // --- Dark Mode Toggle ---
+    const toggleBtn = document.querySelector('.toggle-mode');
+    const body = document.body;
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      toggleBtn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // --- GSAP Animations ---
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // 1. Intro Animation
+      const tl = gsap.timeline();
+      tl.from(".login-container", { duration: 1, y: 50, autoAlpha: 0, ease: "power3.out" }, 0.2);
+      tl.from(".form-panel > *", { duration: 0.8, y: 30, autoAlpha: 0, stagger: 0.1, ease: "power3.out" }, 0.5);
+      tl.from(".info-panel > *", { duration: 0.8, y: 30, autoAlpha: 0, stagger: 0.1, ease: "power3.out" }, 0.8);
+      tl.from("footer", { duration: 1, autoAlpha: 0 }, 1.2);
+
+      // --- Button Loading State ---
+      const loginForm = document.querySelector('.login-form');
+      const loginBtn = document.querySelector('.login-btn');
+
+      loginForm.addEventListener('submit', (e) => {
+        
+        // --- THIS IS THE FIX ---
+        // 1. Stop the form from submitting immediately
+        e.preventDefault(); 
+        
+        // 2. Show the loading spinner
+        loginBtn.classList.add('loading');
+        loginBtn.disabled = true;
+
+        // 3. After 1.5 seconds, MANUALLY submit the form
+        setTimeout(() => {
+          loginForm.submit(); // This line sends the form
+        }, 1500); // 1.5 second delay
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Meal Plan - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content">
+    <div class="dashboard-overview">
+        <div class="overview-header">
+            <h2>Nutrition & <span>Meal Planner</span></h2>
+            <p>Plan your daily meals and track your caloric and macro intake.</p>
+        </div>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="padding: 10px; margin-bottom: 20px; border-radius: 5px; background-color: {% if category == 'success' %}#28a74533{% elif category == 'danger' %}#dc354533{% else %}#ffc10733{% endif %}; color: var(--text-color);">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="wide-section macro-summary">
+        <div class="section-header">
+            <h3 style="margin-bottom: 15px;">Today's Logged Macros ({{ today }})</h3>
+        </div>
+        <div class="macro-grid">
+            <div class="macro-item">
+                <div class="macro-value">{{ daily_totals.calories }}</div>
+                <div class="macro-label">Cals</div>
+            </div>
+            <div class="macro-item">
+                <div class="macro-value">{{ daily_totals.protein }}g</div>
+                <div class="macro-label">Protein</div>
+            </div>
+            <div class="macro-item">
+                <div class="macro-value">{{ daily_totals.carbs }}g</div>
+                <div class="macro-label">Carbs</div>
+            </div>
+            <div class="macro-item" style="border-right: none;">
+                <div class="macro-value">{{ daily_totals.fat }}g</div>
+                <div class="macro-label">Fat</div>
+            </div>
+        </div>
+    </div>
+    
+    {% if logged_meals %}
+    <div class="wide-section" style="margin-bottom: 30px;">
+        <h3>Logged Meals</h3>
+        {% for meal in logged_meals %}
+            <p style="padding: 5px 0; border-bottom: 1px dotted var(--border-color);">
+                <strong style="color: var(--accent-color);">{{ meal.meal_type }}:</strong> 
+                {{ meal.title }} 
+                ({{ meal.calories }} Cals, {{ meal.protein }}g P)
+            </p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="wide-section">
+        <h3>🌱 Vegetarian Recipes ({{ veg_recipes | length }})</h3>
+        <div class="recipe-grid">
+            {% for recipe in veg_recipes %}
+            <div class="recipe-card">
+                <div class="recipe-content">
+                    <div>
+                        <h4>{{ recipe.title }}</h4>
+                        
+                        <div class="recipe-macros">
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.calories }}</span>
+                                <span class="macro-label-small">Cals</span>
+                            </div>
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.protein }}g</span>
+                                <span class="macro-label-small">Protein</span>
+                            </div>
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.carbs }}g</span>
+                                <span class="macro-label-small">Carbs</span>
+                            </div>
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.fat }}g</span>
+                                <span class="macro-label-small">Fat</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <details class="recipe-details">
+                        <summary>Recipe Details</summary>
+                        <p>
+                            <strong>Ingredients:</strong> {{ recipe.ingredients }}
+                            <br><br>
+                            <strong>Instructions:</strong> {{ recipe.instructions }}
+                        </p>
+                    </details>
+                    
+                    <form method="POST" action="{{ url_for('mealplan') }}" class="log-form">
+                        <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+                        <input type="hidden" name="log_date" value="{{ today }}">
+                        
+                        <select name="meal_type" required>
+                            <option value="" disabled selected>Select Meal Type</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                        <button type="submit" class="btn">Log</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="wide-section" style="margin-top: 40px;">
+        <h3>🥩 Non-Vegetarian Recipes ({{ non_veg_recipes | length }})</h3>
+        <div class="recipe-grid">
+            {% for recipe in non_veg_recipes %}
+            <div class="recipe-card">
+                <div class="recipe-content">
+                    <div>
+                        <h4>{{ recipe.title }}</h4>
+                        
+                        <div class="recipe-macros">
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.calories }}</span>
+                                <span class="macro-label-small">Cals</span>
+                            </div>
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.protein }}g</span>
+                                <span class="macro-label-small">Protein</span>
+                            </div>
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.carbs }}g</span>
+                                <span class="macro-label-small">Carbs</span>
+                            </div>
+                            <div class="macro-badge">
+                                <span class="macro-value-small">{{ recipe.fat }}g</span>
+                                <span class="macro-label-small">Fat</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <details class="recipe-details">
+                        <summary>Recipe Details</summary>
+                        <p>
+                            <strong>Ingredients:</strong> {{ recipe.ingredients }}
+                            <br><br>
+                            <strong>Instructions:</strong> {{ recipe.instructions }}
+                        </p>
+                    </details>
+                    
+                    <form method="POST" action="{{ url_for('mealplan') }}" class="log-form">
+                        <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+                        <input type="hidden" name="log_date" value="{{ today }}">
+                        
+                        <select name="meal_type" required>
+                            <option value="" disabled selected>Select Meal Type</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                        <button type="submit" class="btn">Log</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

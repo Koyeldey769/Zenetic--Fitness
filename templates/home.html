@@ -1,0 +1,325 @@
+{% extends "base.html" %} {% block title %}Home - Zenetic{% endblock %} {% block
+content %}
+<div id="fixed-image"></div>
+
+<div id="page1">
+  <div id="center">
+    <div id="left">
+      <h3>
+        Welcome back, <span>{{ name|default("user") }}</span>Plan your day,
+        track your meals, and stay consistent with your goals.
+      </h3>
+    </div>
+    <div id="right">
+      <h1>
+        PLAN <br />
+        TRACK <br />
+        ACHIEVE
+      </h1>
+    </div>
+  </div>
+
+  <div id="hero-shape">
+    <div id="hero-1"></div>
+    <div id="hero-2"></div>
+    <div id="hero-3"></div>
+  </div>
+
+ <img 
+  src="{{ url_for('static', filename='images/hero.webp') }}" 
+  alt="A woman meditating peacefully — representing fitness and balance" 
+  id="hero-image"
+  loading="lazy"
+  decoding="async"
+  fetchpriority="low"
+/>
+
+</div>
+
+<div id="page21">
+  <div id="moving-text">
+    <div class="con">
+      <h1>SCHEDULES</h1>
+      <div id="gola"></div>
+      <h1>TRACKING</h1>
+      <div id="gola"></div>
+      <h1>MEALS</h1>
+      <div id="gola"></div>
+    </div>
+    <div class="con">
+      <h1>SCHEDULES</h1>
+      <div id="gola"></div>
+      <h1>TRACKING</h1>
+      <div id="gola"></div>
+      <h1>MEALS</h1>
+      <div id="gola"></div>
+    </div>
+    <div class="con">
+      <h1>SCHEDULES</h1>
+      <div id="gola"></div>
+      <h1>TRACKING</h1>
+      <div id="gola"></div>
+      <h1>MEALS</h1>
+      <div id="gola"></div>
+    </div>
+  </div>
+ <section id="page2" class="zenetic-section philosophy-section">
+  <!-- Gooey blobs -->
+  <div id="gooey"></div>
+  <div id="gooey2"></div>
+
+  <!-- Content -->
+  <div class="content-wrapper">
+    <div class="philosophy-content">
+      <h2>The philosophy driving Zenetic: A healthy life is a balanced life.</h2>
+    </div>
+
+    <div class="founder-section">
+      <img src="{{ url_for('static', filename='images/me.jpg') }}" alt="Zenetic Brand Owner" class="founder-photo " 
+      loading="lazy" 
+      decoding="async" 
+      fetchpriority="low"/>
+      <p>
+        I started Zenetic because I struggled to find a single tool that balanced
+        effective tracking with mindful living. I am passionate about simplifying
+        fitness planning so you can focus on consistency and real, sustainable
+        results. I’m here to guide you every step of the way.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<div id="page4" class="day-preview-section">
+  <div id="gooey-container">
+    <div class="gola gola1"></div>
+    <div class="gola gola2"></div>
+    <div class="gola gola3"></div>
+  </div>
+
+  <h2>Visualize Your Day with <span>Zenetic</span>.</h2>
+  <p class="section-subtitle">See how easy it is to plan, track, and stay consistent.</p>
+
+  <div class="mock-dashboard-grid">
+    <div class="mock-widget calendar-widget">
+      <div class="widget-header">
+        <span class="widget-icon">🗓️</span>
+        <h4>Today's Schedule</h4>
+      </div>
+      <div class="mock-calendar-view">
+        <div id="mock-date" class="mock-date current">--</div>
+        <div id="mock-month" class="mock-month">---</div>
+      </div>
+      <ul class="mock-schedule-list">
+        <li><span class="time">07:00 AM</span> Morning Yoga Flow</li>
+        <li><span class="time">12:30 PM</span> Log Lunch (Chicken Salad)</li>
+        <li><span class="time">06:00 PM</span> Evening Walk</li>
+      </ul>
+    </div>
+
+    <div class="mock-widget task-widget">
+      <div class="widget-header">
+        <span class="widget-icon">📝</span>
+        <h4>Today's Focus</h4>
+      </div>
+      <ul class="mock-task-list">
+        <li class="pending">💧 Drink 8 glasses of water</li>
+        <li class="done">🧘 Morning Yoga Flow</li>
+        <li class="pending">🥗 Log Lunch</li>
+        <li class="pending">🚶 Evening Walk</li>
+      </ul>
+      <a href="{{ url_for('tasks') }}" class="widget-link">Manage Tasks →</a>
+    </div>
+
+    <div class="mock-widget goal-widget">
+      <div class="widget-header">
+        <span class="widget-icon">🎯</span>
+        <h4>Goal Progress</h4>
+      </div>
+      <p class="goal-title">Target: Lose 7kg</p>
+      <div class="mock-progress-bar-container">
+        <div class="mock-progress-bar" style="width: 45%;">
+          <span class="progress-text">45% Complete</span>
+        </div>
+      </div>
+      <p class="goal-status">Current: -3.1kg | Target: -7kg</p>
+      <a href="{{ url_for('goals') }}" class="widget-link">Set & Track Goals →</a>
+    </div>
+
+    <div class="mock-widget recipe-widget">
+      <div class="widget-header">
+        <span class="widget-icon">🍲</span>
+        <h4>Featured Recipe</h4>
+      </div>
+      <p class="recipe-title">Chicken Stir-fry</p>
+      <p class="recipe-macros">~550 Cals | 45g Protein</p>
+      <a href="{{ url_for('mealplan') }}" class="widget-link">Explore Meal Plans →</a>
+    </div>
+  </div>
+
+  <a href="{{ url_for('dashboard') }}" class="btn btn-preview-cta">See Your Personalized Dashboard</a>
+</div>
+
+  
+<section class="explore-recipes">
+  <div class="container">
+    
+    <h2>Fuel Your Body</h2>
+
+    <div class="filter-bar">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Search all recipes...">
+      </div>
+      <div class="filter-wrapper">
+        <select id="categoryFilter" name="category">
+          <option value="all">All Categories</option>
+          <option value="veg">Vegetarian</option>
+          <option value="non-veg">Non-Vegetarian</option>
+        </select>
+        <select id="mealTypeFilter" name="meal-type">
+          <option value="all">All Meal Types</option>
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack">Snack</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="recipe-row">
+      <h3>High-Protein Picks</h3>
+      <div class="row-content">
+        <a href="https://tastesbetterfromscratch.com/salmon-bowls/" class="recipe-card" 
+           data-title="Grilled Salmon Bowl" 
+           data-category="non-veg" 
+           data-meal="lunch,dinner">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7Fwl4c6ja2WqfDE3hDyLTubKkrKczxSzaSw&s" alt="Salmon Bowl" loading="lazy" width="280" height="160">
+          <div class="card-tag">Non-Veg</div>
+          <div class="card-body">
+            <h4>Grilled Salmon Bowl</h4>
+            <p class="card-info">~600 Cals | 48g Protein</p>
+          </div>
+        </a>
+        
+        <a href="https://www.momontimeout.com/easy-chicken-stir-fry-recipe/" class="recipe-card"
+           data-title="Chicken Stir-fry"
+           data-category="non-veg"
+           data-meal="dinner">
+          <img src="https://i2.wp.com/www.downshiftology.com/wp-content/uploads/2021/05/Chicken-Stir-Fry-main.jpg" alt="Chicken Stir-fry" loading="lazy" width="280" height="160">
+          <div class="card-tag">Non-Veg</div>
+          <div class="card-body">
+            <h4>Chicken Stir-fry</h4>
+            <p class="card-info">~550 Cals | 45g Protein</p>
+          </div>
+        </a>
+
+        <a href="https://www.noracooks.com/tofu-scramble/" class="recipe-card"
+           data-title="Tofu Scramble"
+           data-category="veg"
+           data-meal="breakfast">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDagt9u5Opo_gGt9_UEQ5UqHYmXh44xU7gUw&s" alt="Tofu Scramble" loading="lazy" width="280" height="160">
+          <div class="card-tag">Veg</div>
+          <div class="card-body">
+            <h4>Tofu Scramble</h4>
+            <p class="card-info">~350 Cals | 30g Protein</p>
+          </div>
+        </a>
+
+        <a href="https://ourbestbites.com/spicy-turkey-lettuce-wraps/" class="recipe-card"
+           data-title="Spicy Turkey Wrap"
+           data-category="non-veg"
+           data-meal="lunch,snack">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhMcqjE5OC3gPi1kn3TTDcEABt4sr0q5Ynzg&s" alt="Turkey Wrap" loading="lazy" width="280" height="160">
+          <div class="card-tag">Non-Veg</div>
+          <div class="card-body">
+            <h4>Spicy Turkey Wrap</h4>
+            <p class="card-info">~420 Cals | 35g Protein</p>
+          </div>
+        </a>
+
+        <a href="https://feelgoodfoodie.net/recipe/garlic-butter-shrimp-spaghetti/" class="recipe-card"
+           data-title="Garlic Shrimp Pasta"
+           data-category="non-veg"
+           data-meal="dinner">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8RK6GpKsq6_8PmnNfOsETGoqI3LW-w2hU6A&s" alt="Shrimp Pasta" loading="lazy" width="280" height="160">
+          <div class="card-tag">Non-Veg</div>
+          <div class="card-body">
+            <h4>Garlic Shrimp Pasta</h4>
+            <p class="card-info">~580 Cals | 40g Protein</p>
+          </div>
+        </a>
+      </div>
+      <div class="no-results">No matching recipes found in this category.</div>
+    </div>
+
+    <div class="recipe-row">
+      <h3>Quick & Easy (Under 30 Mins)</h3>
+      <div class="row-content">
+        <a href="https://feelgoodfoodie.net/recipe/avocado-toast-with-egg-3-ways/" class="recipe-card"
+           data-title="Avocado Egg Toast"
+           data-category="veg"
+           data-meal="breakfast,snack">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQN7Iyq1_VzL71p9G8iLrm4qwadAsgqESAw7A&s" alt="Avocado Toast" loading="lazy" width="280" height="160">
+          <div class="card-tag">Veg</div>
+          <div class="card-body">
+            <h4>Avocado Egg Toast</h4>
+            <p class="card-info">~380 Cals | 20g Protein</p>
+          </div>
+        </a>
+        
+        <a href="https://www.recipetineats.com/lentil-curry-mega-flavour-lentil-recipe/" class="recipe-card"
+           data-title="Quick Lentil Curry"
+           data-category="veg"
+           data-meal="lunch,dinner">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvAsjIejBVMu1miWnABPcou8KqM9g3HsLChg&s" alt="Lentil Curry" loading="lazy" width="280" height="160">
+          <div class="card-tag">Veg</div>
+          <div class="card-body">
+            <h4>Quick Lentil Curry</h4>
+            <p class="card-info">~450 Cals | 25g Protein</p>
+          </div>
+        </a>
+
+        <a href="https://www.dinner-mom.com/spicy-black-bean-wraps/" class="recipe-card"
+           data-title="Spicy Black Bean Wrap"
+           data-category="veg"
+           data-meal="lunch,snack">
+          <img src="https://www.easycheesyvegetarian.com/wp-content/uploads/2012/01/Spicy-black-bean-burritos-11.jpg" alt="Veggie Wrap" loading="lazy" width="280" height="160">
+          <div class="card-tag">Veg</div>
+          <div class="card-body">
+            <h4>Spicy Black Bean Wrap</h4>
+            <p class="card-info">~430 Cals | 22g Protein</p>
+          </div>
+        </a>
+        
+        <a href="https://www.twopeasandtheirpod.com/greek-quinoa-salad/" class="recipe-card"
+           data-title="Greek Quinoa Salad"
+           data-category="veg"
+           data-meal="lunch">
+          <img src="https://www.destinationdelish.com/wp-content/uploads/2018/05/Greek-Quinoa-Salad-thumbnail-3.jpg" alt="Quinoa Salad" loading="lazy" width="280" height="160">
+          <div class="card-tag">Veg</div>
+          <div class="card-body">
+            <h4>Greek Quinoa Salad</h4>
+            <p class="card-info">~410 Cals | 18g Protein</p>
+          </div>
+        </a>
+
+        <a href="https://www.spendwithpennies.com/classic-chicken-salad-recipe/" class="recipe-card"
+           data-title="Classic Chicken Salad"
+           data-category="non-veg"
+           data-meal="lunch">
+          <img src="https://www.allrecipes.com/thmb/aPy_MqN4GgyO27vh98ns1pXaIWg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/8499-Best-Chicken-Salad-DDMFS-3X4-11915-d36a5b98b1e041b3b48b62ecdfa6029e.jpg" alt="Chicken Salad" loading="lazy" width="280" height="160">
+          <div class="card-tag">Non-Veg</div>
+          <div class="card-body">
+            <h4>Classic Chicken Salad</h4>
+            <p class="card-info">~400 Cals | 38g Protein</p>
+          </div>
+        </a>
+      </div>
+      <div class="no-results">No matching recipes found in this category.</div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

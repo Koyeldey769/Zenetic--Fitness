@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Journal - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content">
+    <div class="dashboard-overview">
+        <div class="overview-header">
+            <h2>Mental <span>Journal</span></h2>
+            <p>Track your mood, sleep, and energy levels to better understand your progress.</p>
+        </div>
+    </div>
+    
+    <div style="background-color: var(--overlay-color); color: var(--text-color); padding: 15px; border-radius: 8px; margin-bottom: 30px; text-align: center;">
+        {% if latest_progress %}
+            <h3 style="margin: 0; font-size: 1.5rem;">
+                Latest Weight: <span>{{ latest_progress.weight }}</span> lbs/kg 
+                <span style="font-size: 0.9rem; font-weight: normal; color: var(--footer-bg);"> (as of {{ latest_progress.date.strftime('%B %d') }})</span>
+            </h3>
+        {% else %}
+            <p style="margin: 0;">No weight recorded. Go to **Progress** to log your first metric!</p>
+        {% endif %}
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="padding: 10px; margin-bottom: 20px; border-radius: 5px; background-color: {% if category == 'success' %}#28a74533{% else %}#ffc10733{% endif %}; color: var(--text-color);">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if msg %}
+        <p style="color: red; margin-bottom: 15px;">{{ msg }}</p>
+    {% endif %}
+
+    <div class="wide-section">
+        <form method="POST" action="{{ url_for('journal') }}">
+            <div class="section-header">
+                <h3>New Entry</h3>
+                <button type="submit" class="btn" style="background-color: var(--accent-color); color: white; padding: 8px 15px; border: none; border-radius: 5px;">Save Entry</button>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px; align-items: center;">
+                <label for="entry_date" style="display: flex; align-items: center; white-space: nowrap;">Date:</label>
+                <input type="date" id="entry_date" name="entry_date" value="{{ today }}" required style="padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; background-color: var(--bg-color); color: var(--text-color);">
+            </div>
+
+            <textarea name="entry_content" placeholder="How do you feel today? Any reflections on your workout or diet? Focus on emotional state, sleep quality, and energy levels." required style="width: 100%; min-height: 200px; padding: 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; background-color: var(--bg-color); color: var(--text-color);"></textarea>
+        </form>
+    </div>
+
+    <div class="wide-section" style="margin-top: 30px;">
+        <h3>Past Entries</h3>
+        {% if entries %}
+            {% for entry in entries %}
+                <div class="journal-entry" style="padding: 15px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; background-color: var(--footer-bg);">
+                    <h4 style="margin-top: 0; margin-bottom: 5px; color: var(--accent-color);">
+                        {{ entry.entry_date.strftime('%B %d, %Y') }}
+                    </h4>
+                    <p style="white-space: pre-wrap; margin: 0;">{{ entry.content }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: var(--text-muted);">No entries yet. Write your first journal entry above!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

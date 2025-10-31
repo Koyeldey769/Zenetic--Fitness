@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Zenetic Fitness Planner{% endblock %}</title>
+
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  </head>
+
+  <body>
+
+    <div id="mobile-nav">
+      <button id="mobile-nav-close" aria-label="Close navigation menu">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+
+      <a href="{{ url_for('index') }}" class="mobile-nav-item">Home</a>
+      <a href="{{ url_for('dashboard') }}" class="mobile-nav-item">Dashboard</a>
+      <a href="{{ url_for('tasks') }}" class="mobile-nav-item">Tasks</a>
+      <a href="{{ url_for('mealplan') }}" class="mobile-nav-item">Meal Plan</a>
+      <a href="{{ url_for('journal') }}" class="mobile-nav-item">Journal</a>
+      <a href="{{ url_for('progress') }}" class="mobile-nav-item">Progress</a>
+      <a href="{{ url_for('goals') }}" class="mobile-nav-item">Goals</a>
+      <a href="{{ url_for('workouts') }}" class="mobile-nav-item">Workouts</a>
+
+      <a href="{{ url_for('logout') }}" class="mobile-logout">Logout</a>
+    </div>
+
+    <div id="main">
+      {% block nav_bar %}
+      <nav id="desktop-navbar">
+        <a href="{{ url_for('index') }}" class="logo-link">
+          <img
+            src="{{ url_for('static', filename='images/logo.webp') }}"
+            alt="Zenetic Logo"
+            class="logo-image"
+          />
+        </a>
+
+        <div class="nav-right-cluster">
+          <div class="app-nav-links">
+            <a
+              href="{{ url_for('index') }}"
+              class="nav-link {% if request.path == url_for('index') %}active{% endif %}"
+              >Home</a
+            >
+            <a
+              href="{{ url_for('dashboard') }}"
+              class="nav-link {% if request.path == url_for('dashboard') %}active{% endif %}"
+              >Dashboard</a
+            >
+            <a
+              href="{{ url_for('tasks') }}"
+              class="nav-link {% if request.path == url_for('tasks') %}active{% endif %}"
+              >Tasks</a
+            >
+            <a
+              href="{{ url_for('mealplan') }}"
+              class="nav-link {% if request.path == url_for('mealplan') %}active{% endif %}"
+              >Meal Plan</a
+            >
+            <a
+              href="{{ url_for('journal') }}"
+              class="nav-link {% if request.path == url_for('journal') %}active{% endif %}"
+              >Journal</a
+            >
+            <a
+              href="{{ url_for('progress') }}"
+              class="nav-link {% if request.path == url_for('progress') %}active{% endif %}"
+              >Progress</a
+            >
+            <a
+              href="{{ url_for('goals') }}"
+              class="nav-link {% if request.path == url_for('goals') %}active{% endif %}"
+              >Goals</a
+            >
+            <a
+              href="{{ url_for('workouts') }}"
+              class="nav-link {% if request.path == url_for('workouts') %}active{% endif %}"
+              >Workouts</a
+            >
+          </div>
+
+          <button id="theme-toggle-btn" aria-label="Toggle dark mode"></button>
+
+          <div class="app-nav-logout">
+            <a href="{{ url_for('logout') }}" class="btn-primary btn-nav-action"
+              >Logout</a
+            >
+          </div>
+
+          <button id="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+      {% endblock nav_bar %}
+
+      <div id="page-content">{% block content %}{% endblock %}</div>
+
+      <footer id="footer">
+        <div class="footer-grid">
+          <div class="footer-logo-col">
+            <h2>Zenetic</h2>
+            <p class="tagline">
+              Plan. Track. Achieve. Your fitness simplified.
+            </p>
+            <p class="copyright">&copy; 2024 Zenetic. All rights reserved.</p>
+          </div>
+          <div class="footer-links-col">
+            <h3>Features</h3>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('mealplan') }}">Meal Planner</a>
+            <a href="{{ url_for('progress') }}">Progress Tracker</a>
+            <a href="{{ url_for('tasks') }}">Tasks</a>
+            <a href="{{ url_for('goals') }}">Set Goals</a>
+          </div>
+          <div class="footer-links-col">
+            <h3>Company</h3>
+            <a href="{{ url_for('features') }}">Why Zenetic?</a>
+            <a href="{{ url_for('pricing') }}">Pricing</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/share/19p7b9Nmu8/"
+                target="_blank"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/koyel_dey_20?igsh=ZGkyd3Y2MmVxeGJ3"
+                target="_blank"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/koyel-dey-bhowmick-7a5133281?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                target="_blank"
+                aria-label="LinkedIn"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+
+            <a href="#">Support</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

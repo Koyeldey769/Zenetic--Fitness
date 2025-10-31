@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content" class="enhanced-dashboard"> 
+    
+    <div class="dashboard-overview">
+        <div class="overview-header">
+             <h2>Welcome back, <span>{{ user_profile.name if user_profile else session.get('name', 'User') }}</span>!</h2> 
+            <p>Your fitness control center.</p>
+        </div>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="/* ... flash styles ... */">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="dashboard-main-grid">
+        
+        <div class="dashboard-col-1">
+            
+            <div class="dashboard-card profile-card">
+                 <h3>Your Profile</h3>
+                 {% if user_profile %}
+                     <p><strong>Name:</strong> {{ user_profile.name }}</p>
+                     <p><strong>Age:</strong> {{ user_profile.age if user_profile.age else 'Not Set' }}</p>
+                     <p><strong>Gender:</strong> {{ user_profile.gender if user_profile.gender else 'Not Set' }}</p>
+                 {% else %}
+                     <p>Could not load profile details.</p>
+                 {% endif %}
+                 <a href="#" class="edit-profile-link">Edit Profile (Coming Soon)</a>
+            </div>
+
+            <div class="dashboard-card summary-card">
+                 <h3>Latest Progress</h3>
+                 {% if latest_progress %}
+                     <p><strong>Weight:</strong> {{ latest_progress.weight }} ({{ latest_progress.date.strftime('%b %d') }})</p>
+                 {% else %}
+                     <p>No weight logged yet.</p>
+                 {% endif %}
+                 <a href="{{ url_for('progress') }}" class="view-more-link">View Full Progress →</a>
+            </div>
+
+            <div class="dashboard-card summary-card">
+                 <h3>Last Journal Entry</h3>
+                 {% if latest_journal %}
+                     <p><em>{{ latest_journal.entry_date.strftime('%b %d, %Y') }}</em></p>
+                     <p>"{{ latest_journal.snippet }}{% if latest_journal.snippet|length == 100 %}...{% endif %}"</p>
+                 {% else %}
+                     <p>No journal entries yet.</p>
+                 {% endif %}
+                 <a href="{{ url_for('journal') }}" class="view-more-link">Go to Journal →</a>
+            </div>
+
+        </div>
+
+        <div class="dashboard-col-2">
+            
+            <div class="wide-section consistency-card">
+                <h3>📈 Weekly Consistency</h3>
+                <p class="text-muted">Weight logged: <strong>{{ consistency_days_weight }} / 7</strong> days</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: {{ weekly_consistency_weight }}%;">{{ weekly_consistency_weight }}%</div>
+                </div>
+                <p class="text-muted" style="margin-top: 15px;">Workouts logged: <strong>{{ consistency_days_workout }} / 7</strong> days</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: {{ weekly_consistency_workout }}%; background-color: var(--accent-hover);">{{ weekly_consistency_workout }}%</div>
+                </div>
+            </div>
+
+            <div class="wide-section calendar-card">
+                <h3>🗓️ Task Calendar ({{ pending_tasks_today }} Pending Today)</h3>
+                <div id="task-calendar"></div>
+                <a href="{{ url_for('tasks') }}" class="view-more-link" style="display: block; text-align: right; margin-top: 15px;">Manage All Tasks →</a>
+            </div>
+
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 1. Get task data from Flask
+    let tasksByDate = {};
+    try {
+        const tasksByDateJson = '{{ tasks_by_date_json | safe }}';
+        tasksByDate = JSON.parse(tasksByDateJson.replace(/&quot;/g, '"'));
+    } catch (e) { console.error("Failed to parse task data:", e); }
+
+    // 2. Calendar Logic (Displays the current month)
+    function renderCalendar() {
+        // ... (Keep the full renderCalendar function from previous steps) ...
+         const today = new Date();
+         const year = today.getFullYear();
+         const month = today.getMonth(); 
+         const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+         const firstDayOfMonth = new Date(year, month, 1).getDay();
+         const daysInMonth = new Date(year, month + 1, 0).getDate();
+         
+         let html = `<div class="calendar-header"><h4>${monthNames[month]} ${year}</h4></div>
+                     <div class="calendar-days-of-week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+                     <div class="calendar-dates-grid">`;
+
+         for (let i = 0; i < firstDayOfMonth; i++) { html += `<div class="empty-day"></div>`; }
+
+         for (let day = 1; day <= daysInMonth; day++) {
+             const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+             const isToday = (day === today.getDate() && month === today.getMonth() && year === today.getFullYear());
+             const dayClass = isToday ? 'current-day' : '';
+             const tasks = tasksByDate[dateStr] || [];
+             let taskHtml = tasks.slice(0, 3).map(task => `<p class="task-dot ${task.done ? 'done' : 'pending'}" title="${task.title} (${task.done ? 'Done' : 'Pending'})"></p>`).join('');
+             if (tasks.length > 3) { taskHtml += '<p class="task-dot more-tasks" title="More tasks..."></p>'; }
+
+             html += `<div class="calendar-day ${dayClass}"><span class="day-number">${day}</span><div class="day-tasks-summary">${taskHtml}</div></div>`;
+         }
+         html += `</div>`;
+         document.getElementById('task-calendar').innerHTML = html;
+    }
+    document.addEventListener('DOMContentLoaded', renderCalendar);
+</script>
+{% endblock %}

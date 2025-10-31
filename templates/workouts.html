@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Workouts - Zenetic{% endblock %}
+
+{% block content %}
+<div id="main-dashboard-content">
+    <div class="dashboard-overview">
+        <div class="overview-header">
+            <h2>Workout <span>Library</span></h2>
+            <p>Choose a session, start the timer, and log your progress!</p>
+        </div>
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" style="/* ... flash message styles ... */">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="workout-page-grid">
+        <div class="workout-list-container">
+            {% if yoga_workouts %}
+            <div class="workout-category-section">
+                <h3>🧘‍♀️ Yoga & Weight Loss</h3>
+                <div class="workout-grid">
+                    {% for workout in yoga_workouts %}
+                    <div class="workout-card">
+                        <div class="workout-video-container">
+                           <iframe width="100%" height="150" 
+                               src="https://www.youtube.com/embed/dnghf45dsAk"
+                                   title="YouTube video player" frameborder="0" 
+                                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                   allowfullscreen>
+                           </iframe>
+                        </div>
+                        <div class="workout-content">
+                            <h4>{{ workout.title }}</h4>
+                            <p class="workout-duration">{{ workout.duration_minutes }} min</p>
+                            <p class="workout-description">{{ workout.description[:80] }}...</p>
+                            <div class="workout-actions">
+                                <button class="btn btn-timer" onclick="startTimer({{ workout.duration_minutes * 60 }}, '{{ workout.title }}')">Start Timer</button>
+                                <form method="POST" action="{{ url_for('workouts') }}">
+                                    <input type="hidden" name="workout_id" value="{{ workout.id }}">
+                                    <input type="hidden" name="completion_date" value="{{ today }}">
+                                    <button type="submit" class="btn btn-log">Log Complete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if general_workouts %}
+            <div class="workout-category-section">
+                <h3>💪 General Workouts</h3>
+                <div class="workout-grid">
+                     {% for workout in general_workouts %}
+                     <div class="workout-card">
+                        <div class="workout-video-container">
+                           <iframe width="100%" height="150" 
+                                   src="https://www.youtube.com/embed/QTDbxTT8Pm8  "
+                                   title="YouTube video player" frameborder="0" 
+                                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                   allowfullscreen>
+                           </iframe>
+                        </div>
+                        <div class="workout-content">
+                            <h4>{{ workout.title }}</h4>
+                            <p class="workout-duration">{{ workout.duration_minutes }} min</p>
+                            <p class="workout-description">{{ workout.description[:80] }}...</p>
+                            <div class="workout-actions">
+                                <button class="btn btn-timer" onclick="startTimer({{ workout.duration_minutes * 60 }}, '{{ workout.title }}')">Start Timer</button>
+                                <form method="POST" action="{{ url_for('workouts') }}">
+                                    <input type="hidden" name="workout_id" value="{{ workout.id }}">
+                                    <input type="hidden" name="completion_date" value="{{ today }}">
+                                    <button type="submit" class="btn btn-log">Log Complete</button>
+                                </form>
+                            </div>
+                        </div>
+                     </div>
+                     {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+             {% if not yoga_workouts and not general_workouts %}
+                 <p class="placeholder-text">No workouts found. Please add workout data to the database.</p>
+             {% endif %}
+        </div>
+
+        <div class="workout-sidebar">
+            <div class="wide-section timer-widget">
+                 <h3>⏱️ Workout Timer</h3>
+                 <div id="timer-display">00:00</div>
+                 <div id="timer-workout-title">No workout selected</div>
+                 <button id="timer-control" onclick="pauseResumeTimer()" disabled>Pause</button>
+            </div>
+
+            <div class="wide-section spotify-widget">
+                 <h3>🎵 Workout Music</h3>
+                 <iframe style="border-radius:12px" 
+                         src="https://open.spotify.com/embed/playlist/{{ spotify_playlist_uri.split(':')[-1] }}?utm_source=generator&theme=0" 
+                         width="100%" 
+                         height="352" 
+                         frameBorder="0" 
+                         allowfullscreen="" 
+                         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                         loading="lazy">
+                 </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let countdown; // Interval variable for the timer
+    let timeLeft; // Seconds remaining
+    let isPaused = false;
+    const timerDisplay = document.getElementById('timer-display');
+    const timerTitle = document.getElementById('timer-workout-title');
+    const timerControlBtn = document.getElementById('timer-control');
+
+    function displayTimeLeft(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const remainderSeconds = seconds % 60;
+        const display = `${String(minutes).padStart(2, '0')}:${String(remainderSeconds).padStart(2, '0')}`;
+        timerDisplay.textContent = display;
+        document.title = display + " - Workout Timer"; // Update browser tab title
+    }
+
+    function startTimer(seconds, workoutTitle) {
+        clearInterval(countdown); // Clear any existing timer
+        timeLeft = seconds;
+        isPaused = false;
+        timerTitle.textContent = workoutTitle;
+        timerControlBtn.textContent = 'Pause';
+        timerControlBtn.disabled = false;
+        displayTimeLeft(timeLeft); // Show initial time
+
+        countdown = setInterval(() => {
+            if (isPaused) return;
+
+            timeLeft--;
+            if (timeLeft < 0) {
+                clearInterval(countdown);
+                timerTitle.textContent = "Workout Complete!";
+                timerControlBtn.textContent = 'Start';
+                timerControlBtn.disabled = true;
+                document.title = "Workout Complete!";
+                // Optional: Play a sound
+                // new Audio('/static/sounds/complete.mp3').play();
+                return;
+            }
+            displayTimeLeft(timeLeft);
+        }, 1000);
+    }
+
+    function pauseResumeTimer() {
+        if (timeLeft <= 0) return; 
+
+        isPaused = !isPaused;
+        timerControlBtn.textContent = isPaused ? 'Resume' : 'Pause';
+    }
+    
+    // Reset timer display on page load
+    document.addEventListener('DOMContentLoaded', () => {
+         timerDisplay.textContent = '00:00';
+         timerTitle.textContent = 'No workout selected';
+         timerControlBtn.textContent = 'Pause';
+         timerControlBtn.disabled = true;
+    });
+
+</script>
+{% endblock %}
